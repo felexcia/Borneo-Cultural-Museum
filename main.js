@@ -126,8 +126,11 @@ const BCM_CONFIG = {
      tickets are advisable at the counter). Group bookings are therefore
      calculated at standard individual prices. If you verify a group rate,
      set enabled:true and fill in per-person prices. */
-  groupRates: { enabled: false, perPerson: { sarawakian: null, malaysian: null, international: null } },
-  groupMinSize: 10,        // editable placeholder – official wording is "more than 10 pax"; verify
+  groupRates: {
+    enabled: true,
+    perPerson: { sarawakian: 8, malaysian: 16, international: 40 }
+  },
+  groupMinSize: 10,        // editable placeholder – 10 or more persons
   maxPerType: 50,
   maxDaysAhead: 365,
   specialDatesNote: {      // dates the official page lists separately; verify before visiting
@@ -340,7 +343,7 @@ const BCM_CONFIG = {
   function unitPrice(type) {
     const b = basis(); if (!b) return 0;
     const g = BCM_CONFIG.groupRates;
-    if (state.category === 'group' && g.enabled && g.perPerson[b] != null) return g.perPerson[b];
+    if (state.category === 'group' && g.enabled && g.perPerson[b] != null) return Math.min(g.perPerson[b], BCM_CONFIG.prices[b][type]);
     return BCM_CONFIG.prices[b][type];
   }
   const total = () => TYPES.reduce((s, t) => s + state.qty[t] * unitPrice(t), 0);
@@ -350,7 +353,10 @@ const BCM_CONFIG = {
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const maxD = new Date(today); maxD.setDate(maxD.getDate() + BCM_CONFIG.maxDaysAhead);
-  dateInput.min = iso(today); dateInput.max = iso(maxD);
+  /* After last admission (4:00 pm), today can no longer be booked */
+  const LAST_ADMISSION_HOUR = 16;
+  const earliest = () => { const d = new Date(today); if (new Date().getHours() >= LAST_ADMISSION_HOUR) d.setDate(d.getDate() + 1); return d; };
+  dateInput.min = iso(earliest()); dateInput.max = iso(maxD);
 
   const fmtDate = s => {
     if (!s) return '';
@@ -452,6 +458,7 @@ const BCM_CONFIG = {
       const [y, m, d] = state.date.split('-').map(Number); const dt = new Date(y, m - 1, d);
       if (isNaN(dt)) return bad('Enter a valid date.');
       if (dt < today) return bad('Choose today or a future date.');
+      if (dt < earliest()) return bad('Last admission today was 4:00 pm. Choose another date.');
       if (dt > maxD) return bad(`Choose a date within the next ${BCM_CONFIG.maxDaysAhead} days.`);
       return true;
     }
@@ -540,6 +547,13 @@ const BCM_CONFIG = {
     row('Visit date', fmtDate(state.date));
     TYPES.filter(t => state.qty[t] > 0).forEach(t => row(BCM_CONFIG.ageLabels[t], `${state.qty[t]} × ${unitPrice(t) === 0 ? 'Free' : money(unitPrice(t))} = ${money(state.qty[t] * unitPrice(t))}`));
     row('Total estimated price', money(total()));
+    /* QR code: booking summary only, no personal details */
+    const box = $('#conf-qr'); box.innerHTML = '';
+    if (window.QRCode) {
+      const text = ['BCM DEMO - NOT A REAL TICKET', 'Ref: ' + $('#conf-ref').textContent, 'Date: ' + state.date,
+        ...TYPES.filter(t => state.qty[t] > 0).map(t => `${t}: ${state.qty[t]}`), 'Total: ' + money(total())].join('\n');
+      new QRCode(box, { text, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.L });
+    } else box.textContent = 'QR code needs an internet connection.';
     row('Contact person', $('#fullName').value.trim());
     row('Email', $('#email').value.trim());
     row('Phone', $('#phone').value.trim());
@@ -590,7 +604,7 @@ document.querySelectorAll('.media:not(.r-fill):not(.feat .media) img').forEach(i
   const box = document.querySelector('article.exh#' + id);
   if (!box) return;
   const level = n + 1, v = document.createElement('video');
-  const names = ['video-level-' + level + '.mp4', 'video-level-' + level + '.mp4.mp4'];
+  const names = ['video-level-' + level + '.mp4#t=1', 'video-level-' + level + '.mp4.mp4#t=1']; /* #t=1 shows the frame at 1 second before play */
   v.controls = true; v.playsInline = true; v.preload = 'metadata';
   v.className = 'level-video';
   v.setAttribute('aria-label', 'Level ' + level + ' gallery video');
@@ -622,3 +636,22 @@ document.querySelectorAll('.media:not(.r-fill):not(.feat .media) img').forEach(i
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { setOpen(false); btn.focus(); } });
   if (document.cookie.includes('googtrans=')) load();
 })();
+/* Live date and time (Kuching), header only, under the museum name */
+(function () {
+  const name = document.querySelector('.site-header .brand-name');
+  if (!name) return;
+  const el = document.createElement('span'); el.className = 'live-clock';
+  name.appendChild(el);
+  const tick = () => {
+    el.textContent = new Date().toLocaleString('en-MY', { timeZone: 'Asia/Kuching', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  };
+  tick(); setInterval(tick, 1000);
+})();
+
+/* Show the Facebook page name instead of just "Facebook" */
+document.querySelectorAll('a[href="https://www.facebook.com/borneoculturesmuseum"]').forEach(a => {
+  a.textContent = 'Borneo Cultures Museum';
+  const before = a.previousSibling;
+  if (before && before.nodeType === 3) before.textContent = 'Facebook: ';
+  else a.before('Facebook: ');
+});

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -46,7 +47,7 @@
 <label class="chk"><input type="radio" name="groupBasis" value="sarawakian"><span>Sarawakian</span></label>
 <label class="chk"><input type="radio" name="groupBasis" value="malaysian"><span>Malaysian, other states</span></label>
 <label class="chk"><input type="radio" name="groupBasis" value="international"><span>International</span></label></fieldset>
-<p class="hint">Group discounts are not confirmed, so group tickets use standard prices in this demonstration.</p></div>
+<p class="hint">Group rate (10 or more): RM 8 Sarawakian, RM 16 other Malaysian, RM 40 international, per person. Cheaper tickets, such as free children, keep their lower price.</p></div>
 <p class="error" id="err-1" role="alert"></p></section>
 
 <section class="step" data-step="2"><h2>Select visit date.</h2>
@@ -90,6 +91,8 @@
 
 <div class="confirm" id="confirmation" hidden aria-live="polite"><span class="label">Demonstration confirmation</span>
 <h2>Booking confirmed (demo).</h2><p>Reference number</p><p class="ref" id="conf-ref"></p>
+<div id="conf-qr" role="img" aria-label="QR code with the demo booking summary"></div>
+<p class="hint">Scan to view the demo booking summary. Not a valid ticket.</p>
 <div class="table-wrap"><table><caption class="sr">Booking details</caption><tbody id="conf-body"></tbody></table></div>
 <p class="note" style="margin-top:1.5rem">This is not a real booking. No tickets were reserved, no payment was taken and no confirmation email was sent. To visit, buy tickets from the official museum channels.</p>
 <div class="btn-row"><button class="btn" type="button" id="printBtn">Print summary</button><button class="btn btn-ghost on-light-bg" type="button" id="newBooking">Start a new booking</button></div></div>

@@ -537,3 +537,48 @@ section[aria-labelledby="a-mv"] .grid{align-items:center}
 .intro-photo img{transform:scale(1.14)}
 
 .intro-photo-2{aspect-ratio:16/10!important;border-radius:10px}
+
+/* Booking QR code */
+#conf-qr{display:inline-block;background:#fff;padding:16px;border-radius:10px;margin-bottom:.5rem}
+
+/* Highlight video in home collections */
+.coll-video{max-width:1075px;margin:0 auto 2rem}
+.coll-video video{width:100%;aspect-ratio:16/9;display:block}
+
+/* Livelier gallery cards (home page) */
+section[aria-labelledby="coll-title"] .feat-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1.25rem!important;max-width:1075px;margin-inline:auto}
+section[aria-labelledby="coll-title"] .feat{--c:#a05234;position:relative;overflow:hidden;display:block!important;min-height:0!important;background:var(--c)!important;border:0!important;border-radius:14px;padding:0!important;transition:transform .3s,box-shadow .3s}
+section[aria-labelledby="coll-title"] .feat:nth-child(2){--c:#2f5f73}
+section[aria-labelledby="coll-title"] .feat:nth-child(3){--c:#3f5c43}
+section[aria-labelledby="coll-title"] .feat:nth-child(4){--c:#7a5a2c}
+section[aria-labelledby="coll-title"] .feat:nth-child(5){--c:#4a342a}
+section[aria-labelledby="coll-title"] .feat:hover,section[aria-labelledby="coll-title"] .feat:focus-visible{transform:translateY(-6px);box-shadow:0 14px 28px rgba(32,22,17,.25)}
+section[aria-labelledby="coll-title"] .feat-body{display:block!important;position:relative;z-index:1;padding:1.75rem 6rem 1.75rem 1.75rem!important;background:none!important}
+section[aria-labelledby="coll-title"] .feat-body *{color:#fff!important}
+section[aria-labelledby="coll-title"] .lvl{display:inline-block;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.3rem .8rem;margin-bottom:.75rem}
+section[aria-labelledby="coll-title"] .feat::after{display:block!important;inset:auto;background:none;z-index:0;position:absolute;right:1.25rem;bottom:-.5rem;font:600 7rem/1 "Cormorant Garamond",serif;color:rgba(255,255,255,.18)}
+section[aria-labelledby="coll-title"] .feat:nth-child(1)::after{content:"1"}
+section[aria-labelledby="coll-title"] .feat:nth-child(2)::after{content:"2"}
+section[aria-labelledby="coll-title"] .feat:nth-child(3)::after{content:"3"}
+section[aria-labelledby="coll-title"] .feat:nth-child(4)::after{content:"4"}
+section[aria-labelledby="coll-title"] .feat:nth-child(5)::after{content:"5"}
+@media (max-width:760px){section[aria-labelledby="coll-title"] .feat-grid{grid-template-columns:1fr!important}}
+
+/* Smaller highlight video with a solid backdrop */
+.coll-video{max-width:860px}
+.coll-video video{background:#201611;object-fit:cover;border-radius:12px}
+
+/* Live clock */
+.brand-name .live-clock{display:block;margin-top:.25rem;font-size:.65rem;letter-spacing:.04em;text-transform:none;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.85}
+
+/* Compact floating buttons: stacked in the left margin so they stop covering text */
+.a11y-toggle{left:.75rem;bottom:.75rem;width:48px;height:48px}
+.lang-toggle{left:.75rem;bottom:4.25rem;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;font-size:0}
+.lang-toggle::before{content:"🌐";font-size:1.25rem}
+.a11y-panel,.lang-panel{left:.75rem;bottom:7.75rem}
+.a11y-panel{max-height:calc(100vh - 9rem)}
+@media (max-width:760px){.a11y-toggle,.lang-toggle{width:40px;height:40px;min-height:40px;left:.4rem}.lang-toggle{bottom:3.6rem}}
+
+/* Level 5 card centred, same width as the others */
+section[aria-labelledby="coll-title"] .feat-grid .feat:nth-child(5){grid-column:1/-1!important;justify-self:center;width:calc(50% - .625rem)}
+@media (max-width:760px){section[aria-labelledby="coll-title"] .feat-grid .feat:nth-child(5){width:100%}}
