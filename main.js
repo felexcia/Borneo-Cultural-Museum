@@ -530,6 +530,8 @@ const BCM_CONFIG = {
     e.preventDefault();
     const ack = $('#ack'), err = $('#err-ack'); err.textContent = '';
     if (!ack.checked) { err.textContent = 'Tick the box to confirm you understand this is a demonstration.'; ack.focus(); return; }
+    const errPay = $('#err-pay'); errPay.textContent = '';
+    if (total() > 0 && !$('input[name="payment"]:checked', form)) { errPay.textContent = 'Choose a payment method.'; $('input[name="payment"]', form).focus(); return; }
     showConfirmation();
   });
 
@@ -547,6 +549,7 @@ const BCM_CONFIG = {
     row('Visit date', fmtDate(state.date));
     TYPES.filter(t => state.qty[t] > 0).forEach(t => row(BCM_CONFIG.ageLabels[t], `${state.qty[t]} × ${unitPrice(t) === 0 ? 'Free' : money(unitPrice(t))} = ${money(state.qty[t] * unitPrice(t))}`));
     row('Total estimated price', money(total()));
+    row('Payment method (demo, not charged)', total() > 0 ? $('input[name="payment"]:checked', form).value : 'Not needed (free)');
     /* QR code: booking summary only, no personal details */
     const box = $('#conf-qr'); box.innerHTML = '';
     if (window.QRCode) {

@@ -75,6 +75,11 @@
 
 <section class="step" data-step="6"><h2>Confirm demonstration booking.</h2>
 <p>Confirming creates a demonstration reference number only. Nothing is sent, reserved or paid.</p>
+<fieldset><legend>Payment method (demonstration)</legend>
+<label class="chk"><input type="radio" name="payment" value="FPX online banking"><span>FPX online banking</span></label>
+<label class="chk"><input type="radio" name="payment" value="Credit or debit card"><span>Credit or debit card</span></label>
+<label class="chk"><input type="radio" name="payment" value="S Pay Global"><span>S Pay Global</span></label>
+<p class="hint">No card or bank details are asked, and no money is taken.</p><p class="error" id="err-pay" role="alert"></p></fieldset>
 <div class="chk"><input type="checkbox" id="ack"><label for="ack" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:1rem;margin:0">I understand this is an academic demonstration and no real tickets are reserved or paid for.</label></div>
 <p class="error" id="err-ack" role="alert"></p></section>
 
